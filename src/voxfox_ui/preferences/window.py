@@ -97,16 +97,9 @@ class PreferencesWindow(LanguagesSection, PronunciationSection,
             sw.set_child(box)
             return sw
 
-        def _lang_title(slot, n):
-            lang = self.state[slot].get("lang", "")
-            native = vf.piper_lang_native(lang) if lang else ""
-            return f"{_('Language')} {n}: {native}" if native else f"{_('Language')} {n}"
-
         pages = [
-            ("slot1", _lang_title("slot1", 1),
-             _page(self._slot_group("slot1", _("Language 1")))),
-            ("slot2", _lang_title("slot2", 2),
-             _page(self._slot_group("slot2", _("Language 2")))),
+            ("languages", _("Languages"),
+             _page(self._detect_group(), self._slots_notebook())),
             ("pron", _("Pronunciation"), _page(self._pronunciation_group())),
             ("dictation", _("Dictation"), _page(self._whisper_group())),
             ("ai", _("Translation and AI"),

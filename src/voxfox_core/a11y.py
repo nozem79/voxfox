@@ -26,7 +26,8 @@ import subprocess, threading, time, os, socket
 from .common import HOVER_DELAY, HOVER_POLL, MIN_MOVE_PX, have_command, log
 from .common import _ as tr
 from .tts import speak, stop_speaking
-from .pointer import get_active_pid, get_mouse_pos, get_pid_for_window, get_window_at
+from .pointer import (WindowInfo, get_active_pid, get_mouse_pos,
+                      get_pid_for_window, get_window_at, window_at_pointer)
 
 
 # Background daemons — skip entirely in AT-SPI traversal
@@ -416,40 +417,51 @@ def get_text_at(x, y) -> str:
     try:
         import pyatspi
 
-        win_id  = get_window_at(x, y)
-        top_pid = get_pid_for_window(win_id) if win_id else get_active_pid()
+        info = window_at_pointer()
+        if info is None:
+            # No python-xlib: ask xdotool. It names the window under the
+            # pointer, but often a child without a PID; then we do not
+            # know the owner. (The active window is NOT the answer: it is
+            # often another window than the one under the pointer.)
+            win_id = get_window_at(x, y)
+            pid = get_pid_for_window(win_id) if win_id else None
+            info = WindowInfo(pid, None, False, frozenset(), frozenset())
 
         desktop = pyatspi.Registry.getDesktop(0)
 
-        # Pass 1: try the app whose PID owns the window under the cursor
-        if top_pid:
+        # Pass 1: the app that owns the window under the pointer.
+        if info.pid:
             for app in desktop:
-                if app is None:
-                    continue
-                if _is_daemon(app.name or ""):
+                if app is None or _is_daemon(app.name or ""):
                     continue
                 try:
-                    if app.get_process_id() != top_pid:
+                    if app.get_process_id() != info.pid:
                         continue
                 except Exception:
                     continue
-                text = _query_app(app, x, y)
+                text = _query_app(app, x, y, title=info.title)
                 if text:
                     return text
 
-        # Pass 2: GNOME menus/dialogs may be a separate process or have no window.
-        # Scan all non-daemon apps and pick the deepest match.
-        for app in desktop:
-            if app is None:
+        # Pass 2: menus, panel applets and the desktop can belong to another
+        # process than the window under them. Only programs that are really
+        # on screen count: never one whose windows are all minimized, and
+        # when a normal window is under the pointer, never another program
+        # that has a normal window (that one is covered or elsewhere).
+        # In a menu or panel the active program is the likeliest owner.
+        apps = [a for a in desktop if a is not None and not _is_daemon(a.name or "")]
+        if not info.managed:
+            active = get_active_pid()
+            apps.sort(key=lambda a: _app_pid(a) != active)
+        for app in apps:
+            pid = _app_pid(app)
+            if info.pid and pid == info.pid:
                 continue
-            if _is_daemon(app.name or ""):
+            if pid in info.hidden_pids:
                 continue
-            try:
-                if top_pid and app.get_process_id() == top_pid:
-                    continue  # already tried
-            except Exception:
-                pass
-            text = _query_app(app, x, y)
+            if info.managed and pid in info.window_pids:
+                continue
+            text = _query_app(app, x, y, strict=True)
             if text:
                 return text
 
@@ -459,18 +471,62 @@ def get_text_at(x, y) -> str:
     return ""
 
 
-def _query_app(app, x, y) -> str:
+def _app_pid(app):
+    try:
+        return app.get_process_id()
+    except Exception:
+        return None
+
+
+def _window_on_screen(window) -> bool:
+    """False for an AT-SPI window that is minimized or not showing. When the
+    toolkit says nothing about it, it is taken to be on screen."""
+    try:
+        import pyatspi
+        st = window.getState()
+        if st.contains(pyatspi.STATE_ICONIFIED):
+            return False
+        return st.contains(pyatspi.STATE_SHOWING)
+    except Exception:
+        return True
+
+
+def _windows_to_query(app, title=None, strict=False):
+    """The windows of `app` worth asking about the pointer: the ones on
+    screen, and of those the one with the title the X server gave, when
+    several have the same program.
+
+    strict: nothing on screen means nothing to ask. Without it (the X server
+    said this program owns the window under the pointer) a program that
+    reports no state at all is still asked, window by window."""
+    windows = []
+    for i in range(app.childCount):
+        try:
+            windows.append(app.getChildAtIndex(i))
+        except Exception:
+            continue
+    shown = [w for w in windows if _window_on_screen(w)]
+    if not shown and not strict:
+        shown = windows
+    if title and len(shown) > 1:
+        same = [w for w in shown if (w.name or "").strip() == title]
+        if same:
+            shown = same
+    return shown
+
+
+def _query_app(app, x, y, title=None, strict=False) -> str:
     """Query a single AT-SPI app for text at (x,y).
 
     First tries getAccessibleAtPoint (fast path used by Orca), then falls
     back to manual depth-first traversal — needed for GNOME menus, settings
     dialogs and LibreOffice where getAccessibleAtPoint sometimes returns None.
+    Minimized windows are skipped: they keep their old position and would
+    answer for whatever now lies there.
     """
     import pyatspi
-    for i in range(app.childCount):
+    for window in _windows_to_query(app, title, strict):
         try:
-            window = app.getChildAtIndex(i)
-
             # Fast path: getAccessibleAtPoint
             try:
                 node = window.queryComponent().getAccessibleAtPoint(

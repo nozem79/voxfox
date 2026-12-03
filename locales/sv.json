@@ -551,5 +551,13 @@
   "Registers the VoxFox shortcuts on your desktop. Change the keys first under Settings → Shortcuts if you like.": "Registrerar VoxFox-genvägarna på skrivbordet. Ändra tangenterna först under Inställningar → Genvägar om du vill.",
   "Touch button on/off": "Pekknapp på/av",
   "Touch button switched on": "Pekknappen påslagen",
-  "Touch button switched on. Restart VoxFox to keep it on top.": "Pekknappen påslagen. Starta om VoxFox för att hålla den överst."
+  "Touch button switched on. Restart VoxFox to keep it on top.": "Pekknappen påslagen. Starta om VoxFox för att hålla den överst.",
+  "Detect language automatically": "Identifiera språk automatiskt",
+  "Languages": "Språk",
+  "Language detection": "Språkidentifiering",
+  "A text is read with the voice of Language 1 or Language 2, whichever language it is in. A text in another language, or a very short text, keeps the language that is active.": "En text läses upp med rösten för språk 1 eller språk 2, beroende på vilket språk den är skriven på. En text på ett annat språk, eller en mycket kort text, behåller det aktiva språket.",
+  "python3-langdetect is installed": "python3-langdetect är installerat",
+  "python3-langdetect is not installed yet. It is installed when you turn this on.": "python3-langdetect är inte installerat än. Det installeras när du slår på detta.",
+  "Installing python3-langdetect...": "Installerar python3-langdetect...",
+  "Could not install python3-langdetect. Install it with your package manager, for example: sudo apt install python3-langdetect": "Det gick inte att installera python3-langdetect. Installera det med din pakethanterare, till exempel: sudo apt install python3-langdetect"
 }

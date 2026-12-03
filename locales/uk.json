@@ -551,5 +551,13 @@
   "Registers the VoxFox shortcuts on your desktop. Change the keys first under Settings → Shortcuts if you like.": "Реєструє комбінацій клавіш VoxFox у вашому робочому середовищі. За бажанням спочатку змініть клавіші в Налаштування → Гарячі клавіші.",
   "Touch button on/off": "Сенсорна кнопка увімк./вимк.",
   "Touch button switched on": "Сенсорну кнопку ввімкнено",
-  "Touch button switched on. Restart VoxFox to keep it on top.": "Сенсорну кнопку ввімкнено. Перезапустіть VoxFox, щоб вона була поверх усього."
+  "Touch button switched on. Restart VoxFox to keep it on top.": "Сенсорну кнопку ввімкнено. Перезапустіть VoxFox, щоб вона була поверх усього.",
+  "Detect language automatically": "Визначати мову автоматично",
+  "Languages": "Мови",
+  "Language detection": "Визначення мови",
+  "A text is read with the voice of Language 1 or Language 2, whichever language it is in. A text in another language, or a very short text, keeps the language that is active.": "Текст читається голосом мови 1 або мови 2, залежно від того, якою мовою він написаний. Текст іншою мовою або дуже короткий текст залишається з активною мовою.",
+  "python3-langdetect is installed": "python3-langdetect встановлено",
+  "python3-langdetect is not installed yet. It is installed when you turn this on.": "python3-langdetect ще не встановлено. Його буде встановлено, коли ви це ввімкнете.",
+  "Installing python3-langdetect...": "Встановлення python3-langdetect...",
+  "Could not install python3-langdetect. Install it with your package manager, for example: sudo apt install python3-langdetect": "Не вдалося встановити python3-langdetect. Встановіть його через менеджер пакетів, наприклад: sudo apt install python3-langdetect"
 }

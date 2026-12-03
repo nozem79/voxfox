@@ -551,5 +551,13 @@
   "Registers the VoxFox shortcuts on your desktop. Change the keys first under Settings → Shortcuts if you like.": "Registra los atajos de VoxFox en tu escritorio. Si quieres, cambia primero las teclas en Configuración → Atajos.",
   "Touch button on/off": "Botón táctil sí/no",
   "Touch button switched on": "Botón táctil activado",
-  "Touch button switched on. Restart VoxFox to keep it on top.": "Botón táctil activado. Reinicia VoxFox para mantenerlo encima."
+  "Touch button switched on. Restart VoxFox to keep it on top.": "Botón táctil activado. Reinicia VoxFox para mantenerlo encima.",
+  "Detect language automatically": "Detectar el idioma automáticamente",
+  "Languages": "Idiomas",
+  "Language detection": "Detección de idioma",
+  "A text is read with the voice of Language 1 or Language 2, whichever language it is in. A text in another language, or a very short text, keeps the language that is active.": "Un texto se lee con la voz del idioma 1 o del idioma 2, según el idioma en que esté escrito. Un texto en otro idioma, o un texto muy corto, se queda con el idioma activo.",
+  "python3-langdetect is installed": "python3-langdetect está instalado",
+  "python3-langdetect is not installed yet. It is installed when you turn this on.": "python3-langdetect aún no está instalado. Se instalará cuando actives esta opción.",
+  "Installing python3-langdetect...": "Instalando python3-langdetect...",
+  "Could not install python3-langdetect. Install it with your package manager, for example: sudo apt install python3-langdetect": "No se pudo instalar python3-langdetect. Instálalo con tu gestor de paquetes, por ejemplo: sudo apt install python3-langdetect"
 }

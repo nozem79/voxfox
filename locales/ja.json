@@ -551,5 +551,13 @@
   "Registers the VoxFox shortcuts on your desktop. Change the keys first under Settings → Shortcuts if you like.": "デスクトップにVoxFoxショートカットを登録します。必要であれば先に設定 → ショートカットでキーを変更してください。",
   "Touch button on/off": "タッチボタンのオン/オフ",
   "Touch button switched on": "タッチボタンをオンにしました",
-  "Touch button switched on. Restart VoxFox to keep it on top.": "タッチボタンをオンにしました。最前面に保つには VoxFox を再起動してください。"
+  "Touch button switched on. Restart VoxFox to keep it on top.": "タッチボタンをオンにしました。最前面に保つには VoxFox を再起動してください。",
+  "Detect language automatically": "言語を自動検出",
+  "Languages": "言語",
+  "Language detection": "言語の自動検出",
+  "A text is read with the voice of Language 1 or Language 2, whichever language it is in. A text in another language, or a very short text, keeps the language that is active.": "テキストは、その言語に応じて言語1または言語2の音声で読み上げられます。ほかの言語のテキストや、とても短いテキストは、現在選択中の言語のままです。",
+  "python3-langdetect is installed": "python3-langdetect はインストール済みです",
+  "python3-langdetect is not installed yet. It is installed when you turn this on.": "python3-langdetect はまだインストールされていません。オンにするとインストールされます。",
+  "Installing python3-langdetect...": "python3-langdetect をインストール中...",
+  "Could not install python3-langdetect. Install it with your package manager, for example: sudo apt install python3-langdetect": "python3-langdetect をインストールできませんでした。パッケージマネージャーでインストールしてください。例: sudo apt install python3-langdetect"
 }

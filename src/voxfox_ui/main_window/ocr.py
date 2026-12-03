@@ -162,7 +162,7 @@ class OcrActions:
 
         threading.Thread(
             target=vf.speak,
-            args=(text, self._active_cfg(), 0, name),
+            args=(text, self._cfg_for_text(text), 0, name),
             daemon=True).start()
         self._sync_pause_btn()
         self.set_status(_("Reading..."), 1500)

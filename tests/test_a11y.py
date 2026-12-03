@@ -145,3 +145,131 @@ def test_an_event_without_application_is_not_ours():
     import types
     import voxfox_core.a11y as a
     assert not a.event_from_self(types.SimpleNamespace(host_application=None))
+
+
+# ── Which window is read: the one under the pointer, and on screen ────────
+
+class _State:
+    def __init__(self, *flags):
+        self.flags = set(flags)
+
+    def contains(self, f):
+        return f in self.flags
+
+
+class _Win:
+    def __init__(self, name, *flags):
+        self.name = name
+        self._state = _State(*flags)
+
+    def getState(self):
+        return self._state
+
+
+class _App:
+    def __init__(self, name, pid, windows=()):
+        self.name = name
+        self.pid = pid
+        self.windows = list(windows)
+        self.childCount = len(self.windows)
+        self.asked = 0
+
+    def get_process_id(self):
+        return self.pid
+
+    def getChildAtIndex(self, i):
+        return self.windows[i]
+
+
+def _fake_atspi(monkeypatch, apps):
+    import sys
+    import types
+    fake = types.SimpleNamespace(
+        STATE_SHOWING="showing", STATE_ICONIFIED="iconified",
+        Registry=types.SimpleNamespace(getDesktop=lambda n: apps))
+    monkeypatch.setitem(sys.modules, "pyatspi", fake)
+
+
+def test_minimized_windows_are_not_asked(monkeypatch):
+    import voxfox_core.a11y as a
+    _fake_atspi(monkeypatch, [])
+    app = _App("firefox", 5, [_Win("klein", "iconified", "showing"),
+                              _Win("zichtbaar", "showing"),
+                              _Win("andere werkplek")])
+    got = a._windows_to_query(app, strict=True)
+    assert [w.name for w in got] == ["zichtbaar"]
+
+
+def test_app_without_window_states_is_still_asked_when_x_says_it_is_on_top(monkeypatch):
+    import voxfox_core.a11y as a
+    _fake_atspi(monkeypatch, [])
+    app = _App("oud-programma", 5, [_Win("hoofdvenster")])
+    assert len(a._windows_to_query(app, strict=False)) == 1
+    assert a._windows_to_query(app, strict=True) == []
+
+
+def test_title_from_x_picks_the_right_window_of_one_program(monkeypatch):
+    import voxfox_core.a11y as a
+    _fake_atspi(monkeypatch, [])
+    app = _App("firefox", 5, [_Win("Nieuws", "showing"), _Win("Weer", "showing")])
+    got = a._windows_to_query(app, title="Weer")
+    assert [w.name for w in got] == ["Weer"]
+
+
+def _wire(monkeypatch, info, apps, asked, active=None):
+    import voxfox_core.a11y as a
+    _fake_atspi(monkeypatch, apps)
+    monkeypatch.setattr(a._hover, "own_window_reader", lambda x, y: None)
+    monkeypatch.setattr(a, "window_at_pointer", lambda: info)
+    monkeypatch.setattr(a, "get_active_pid", lambda: active)
+
+    def fake_query(app, x, y, title=None, strict=False):
+        asked.append(app.name)
+        return "tekst van " + app.name if app.name in ("popup", "onder") else ""
+    monkeypatch.setattr(a, "_query_app", fake_query)
+    return a
+
+
+def test_covered_or_other_programs_with_windows_are_not_read(monkeypatch):
+    from voxfox_core.pointer import WindowInfo
+    asked = []
+    info = WindowInfo(1, "boven", True, frozenset({1, 2}), frozenset())
+    apps = [_App("boven", 1), _App("onder", 2)]
+    a = _wire(monkeypatch, info, apps, asked)
+    assert a.get_text_at(5, 5) == ""
+    assert asked == ["boven"]          # "onder" has a window of its own: skipped
+
+
+def test_program_without_window_may_answer_for_a_popup(monkeypatch):
+    from voxfox_core.pointer import WindowInfo
+    asked = []
+    info = WindowInfo(1, "boven", True, frozenset({1, 2}), frozenset())
+    apps = [_App("boven", 1), _App("popup", 9)]
+    a = _wire(monkeypatch, info, apps, asked)
+    assert a.get_text_at(5, 5) == "tekst van popup"
+
+
+def test_programs_with_only_minimized_windows_are_never_read(monkeypatch):
+    from voxfox_core.pointer import WindowInfo
+    asked = []
+    info = WindowInfo(None, None, False, frozenset({2}), frozenset({2}))
+    apps = [_App("onder", 2)]
+    a = _wire(monkeypatch, info, apps, asked)
+    assert a.get_text_at(5, 5) == ""
+    assert asked == []
+
+
+def test_active_window_is_no_stand_in_for_the_window_under_the_pointer(monkeypatch):
+    # Pointer on the desktop (nothing under it), another program is active:
+    # nothing may be read from the active program's window.
+    from voxfox_core.pointer import WindowInfo
+    asked = []
+    info = WindowInfo(None, None, False, frozenset({3}), frozenset())
+    apps = [_App("actief", 3)]
+    a = _wire(monkeypatch, info, apps, asked, active=3)
+    called = []
+    monkeypatch.setattr(a, "_query_app",
+                        lambda app, x, y, title=None, strict=False:
+                        called.append(strict) or "")
+    a.get_text_at(5, 5)
+    assert called == [True]    # strict: only windows that are on screen

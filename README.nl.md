@@ -118,9 +118,9 @@ een voortgangsbalk de voortgang van een lopende download.
 | Typen     | Open Typen en uitspreken (staat standaard uit; ook in het menu) |
 | Taal      | Wissel tussen Taal 1 en Taal 2                                |
 
-Instellingen is een lijst met onderdelen aan de linkerkant: *Taal 1*, *Taal 2*,
-*Uitspraak*, *Dicteren*, *Vertalen en AI*, *Sneltoetsen*, *Weergave* en
-*Algemeen*. Wijzigingen worden meteen bewaard.
+Instellingen is een lijst met onderdelen aan de linkerkant: *Talen*,
+*Uitspraak*, *Dicteren*, *Vertalen en AI*, *Sneltoetsen*, *Weergave*,
+*Aanraakknop* en *Algemeen*. Wijzigingen worden meteen bewaard.
 
 ## Tekst voorlezen
 
@@ -141,6 +141,7 @@ een eigen taal, stem en snelheid. De taalwisselknop schakelt er in één klik
 tussen, veel sneller dan een keuzelijst heropenen als je regelmatig in twee
 talen leest. De interfacetaal volgt slot 1. Verander je de taal van een slot,
 dan kiest VoxFox zelf de beste stem voor die taal.
+Je stelt beide slots in onder Instellingen, Talen, elk op een eigen tabblad.
 
 Elk slot heeft een **spraakmotor**:
 
@@ -156,6 +157,18 @@ Elk slot heeft een **spraakmotor**:
 Elk slot heeft ook een **voorbeeld**: typ een zin (standaard "Dit is een
 voorbeeldstem, klinkt dit goed?" in de taal van het slot) en druk op
 **Afspelen** om de stem te horen met de huidige snelheid en toonhoogte.
+
+### Taal automatisch herkennen
+
+Zet **Taal automatisch herkennen** aan onder Instellingen, Talen, en VoxFox
+leest elke tekst voor met het slot waarvan de taal bij de tekst past. Alleen de twee slottalen komen
+in aanmerking: met Engels in slot 1 en Nederlands in slot 2 gebruikt een
+Engelse tekst slot 1 en een Nederlandse tekst slot 2. Een tekst in een derde
+taal, een heel korte tekst of een onduidelijk geval gebruikt het slot dat nu
+actief is. Voorlezen met de muis en voorlezen tijdens het typen blijven zoals
+ze waren. Hiervoor is het kleine pakket `python3-langdetect` nodig. De deb en rpm
+bevelen het aan, dus meestal staat het er al; zo niet, dan installeert VoxFox
+het zodra je de optie aanzet.
 
 ## Uitspraakwoordenboek
 
@@ -526,6 +539,13 @@ op puur Wayland hangt het af van AT-SPI-gebeurtenissen, die niet elk programma
 verstuurt, dus boven sommige vensters gebeurt er niets. Schakel met **Muis**,
 `--hover-toggle` of je sneltoets.
 
+Alleen het venster dat echt onder de muis ligt wordt voorgelezen:
+geminimaliseerde vensters en vensters die door een ander venster worden
+afgedekt, worden overgeslagen (hiervoor is `python3-xlib` nodig). Chrome,
+Chromium en andere browsers op basis van Chromium geven de tekst van een pagina
+alleen door als ze gestart zijn met `--force-renderer-accessibility`, of als
+toegankelijkheid aanstaat in `chrome://accessibility`.
+
 Zweefvoorlezen werkt ook in de vensters van VoxFox zelf — de knoppen, het
 menu, alle onderdelen van Instellingen en de tegels van Typen en uitspreken —
 en ook als je daar met het toetsenbord van knop naar knop gaat.
@@ -724,7 +744,8 @@ Aanbevolen (schakelen specifieke functies in): `tesseract-ocr` + taalpakketten
 en `poppler-utils` (OCR), `xdotool` (dicteren typen op X11), `wmctrl`
 (altijd-bovenop), `gnome-screenshot`/`spectacle` (schermgebied kiezen),
 `wl-clipboard`/`wtype` (klembord en typen op Wayland), `python3-pip`
-(faster-whisper installeren) en audiobibliotheken.
+(faster-whisper installeren), `python3-xlib` (hover leest het juiste venster),
+`python3-langdetect` (taal automatisch herkennen) en audiobibliotheken.
 
 Per gebruiker bij het eerste gebruik gedownload: de Piper-engine en -stemmen, en
 `faster-whisper` voor lokaal dicteren.

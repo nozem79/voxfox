@@ -217,7 +217,9 @@ menu kan die voor je aanzetten (het zet de GNOME-instelling
 `toolkit-accessibility` aan); herstart daarna de betreffende toepassing.
 Chromium-browsers moeten bovendien gestart worden met
 `--force-renderer-accessibility`. Hover werkt het
-betrouwbaarst op GTK- en Firefox-vensters.
+betrouwbaarst op GTK- en Firefox-vensters. Het leest alleen het venster dat echt
+onder de muis ligt: geminimaliseerde vensters en vensters die door een ander
+venster worden afgedekt, slaat het over (hiervoor is `python3-xlib` nodig).
 
 ## Altijd op de voorgrond
 
@@ -267,12 +269,15 @@ live-gebied. Getest met Orca.
 
 Worden automatisch geïnstalleerd:
 
-- **Vereist:** `python3`, `python3-gi`, `gir1.2-gtk-4.0`, `gir1.2-glib-2.0`,
-  `python3-pyatspi`, `at-spi2-core`
-- **Aanbevolen (standaard meegenomen):** `xdotool`, `xclip`, `wl-clipboard`,
-  `gnome-screenshot`, `wmctrl`, `python3-pip`, `tesseract-ocr`,
-  `tesseract-ocr-eng`, `tesseract-ocr-nld`, `poppler-utils`, `python3-pil`,
-  `ffmpeg`, `python3-numpy`, `python3-sounddevice`, `python3-soundfile`
+- **Vereist:** `python3` (3.10 of nieuwer), `python3-gi`,
+  `gir1.2-gtk-4.0` (4.10 of nieuwer), `gir1.2-glib-2.0`, `at-spi2-core`,
+  `python3-pip`, `xdotool`, `wmctrl`, `maim`, `xclip`, `tesseract-ocr`,
+  `poppler-utils`, `pulseaudio-utils`, `ffmpeg`, `libportaudio2`, `libsndfile1`
+- **Aanbevolen (standaard meegenomen):** `python3-pyatspi`, `python3-xlib`,
+  `python3-langdetect`, `tesseract-ocr-eng`, `tesseract-ocr-nld`,
+  `python3-numpy`, `wl-clipboard`, `wtype`, `gnome-screenshot`, `spectacle`,
+  `gir1.2-gtk-3.0`, `gir1.2-gdkpixbuf-2.0`, `python3-gi-cairo`, `grim`, `curl`,
+  `zstd`, `pkexec`, `python3-speechd`
 
 Optioneel, voor Whisper op GPU: de NVIDIA-driver, de CUDA-runtime en cuDNN.
 
@@ -314,7 +319,7 @@ draaien):
 
 ```bash
 bash packaging/build-deb.sh                 # maakt src/voxfox_<versie>_all.deb
-VERSION=6.3.0 bash packaging/build-deb.sh   # bouw een specifieke versie
+VERSION=6.3.1 bash packaging/build-deb.sh   # bouw een specifieke versie
 ```
 
 Voor het bouwen heb je `dpkg-deb` en `fakeroot` nodig; `make deb` doet hetzelfde.

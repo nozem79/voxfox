@@ -34,11 +34,12 @@ to their module; nothing outside a module uses them (tests excepted).
 | `parakeet.py` | NVIDIA Parakeet as a second local model: download into `models/`, loading, transcription (onnx-asr) |
 | `myna.py` | Dictating through Ubuntu's Myna: D-Bus names, which states mean busy, status texts |
 | `touchbutton.py` | The floating touch button: gestures, action ids, defaults, cleaning up its settings |
+| `langpick.py` | Detect language automatically: which of the two slots a text is read with (langdetect) |
 | `ocr.py` | Text from images and PDFs (Tesseract), joining wrapped lines |
 | `docreader.py` | Text from Word, LibreOffice, RTF and plain text files |
 | `documents.py` | The document library and reading positions |
 | `textio.py` | The selected text, the clipboard, typing or pasting into other programs |
-| `pointer.py` | Mouse position and the window under it (python-xlib or xdotool) |
+| `pointer.py` | Mouse position and the window under it, skipping minimized and covered windows (python-xlib or xdotool) |
 | `a11y.py` | Hover reading through AT-SPI: text under the mouse, focus, selection and caret events |
 | `webread.py` | Reading a web page (experimental) |
 | `translate.py` | Translating through Ollama or another OpenAI-compatible server |
@@ -104,7 +105,7 @@ method in one mixin can call a method in another through `self`.
                 touch.py      showing the touch button, running its actions
 
     preferences/window.py         PreferencesWindow: the list of sections, saving
-                languages.py      Taal 1 and Taal 2
+                languages.py      Talen: language detection, Taal 1 and Taal 2 as tabs
                 pronunciation.py  Uitspraak
                 dictation.py      Dicteren
                 ai.py             Vertalen en AI

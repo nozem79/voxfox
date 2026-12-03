@@ -551,5 +551,13 @@
   "Registers the VoxFox shortcuts on your desktop. Change the keys first under Settings → Shortcuts if you like.": "Καταχωρεί τις συντομεύσεις του VoxFox στην επιφάνεια εργασίας. Αν θέλετε, αλλάξτε πρώτα τα πλήκτρα στις Ρυθμίσεις → Συντομεύσεις.",
   "Touch button on/off": "Κουμπί αφής ναι/όχι",
   "Touch button switched on": "Το κουμπί αφής ενεργοποιήθηκε",
-  "Touch button switched on. Restart VoxFox to keep it on top.": "Το κουμπί αφής ενεργοποιήθηκε. Επανεκκινήστε το VoxFox για να μένει από πάνω."
+  "Touch button switched on. Restart VoxFox to keep it on top.": "Το κουμπί αφής ενεργοποιήθηκε. Επανεκκινήστε το VoxFox για να μένει από πάνω.",
+  "Detect language automatically": "Αυτόματη αναγνώριση γλώσσας",
+  "Languages": "Γλώσσες",
+  "Language detection": "Αναγνώριση γλώσσας",
+  "A text is read with the voice of Language 1 or Language 2, whichever language it is in. A text in another language, or a very short text, keeps the language that is active.": "Ένα κείμενο διαβάζεται με τη φωνή της γλώσσας 1 ή της γλώσσας 2, ανάλογα με τη γλώσσα στην οποία είναι γραμμένο. Ένα κείμενο σε άλλη γλώσσα ή ένα πολύ σύντομο κείμενο μένει στην ενεργή γλώσσα.",
+  "python3-langdetect is installed": "Το python3-langdetect είναι εγκατεστημένο",
+  "python3-langdetect is not installed yet. It is installed when you turn this on.": "Το python3-langdetect δεν είναι ακόμη εγκατεστημένο. Θα εγκατασταθεί όταν το ενεργοποιήσετε.",
+  "Installing python3-langdetect...": "Εγκατάσταση του python3-langdetect...",
+  "Could not install python3-langdetect. Install it with your package manager, for example: sudo apt install python3-langdetect": "Δεν ήταν δυνατή η εγκατάσταση του python3-langdetect. Εγκαταστήστε το με τον διαχειριστή πακέτων, για παράδειγμα: sudo apt install python3-langdetect"
 }

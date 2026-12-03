@@ -551,5 +551,13 @@
   "Registers the VoxFox shortcuts on your desktop. Change the keys first under Settings → Shortcuts if you like.": "Zaregistruje zkratek VoxFox ve vašem pracovním prostředí. Pokud chcete, nejprve změňte klávesy v Nastavení → Zkratky.",
   "Touch button on/off": "Dotykové tlačítko zap./vyp.",
   "Touch button switched on": "Dotykové tlačítko zapnuto",
-  "Touch button switched on. Restart VoxFox to keep it on top.": "Dotykové tlačítko zapnuto. Restartujte VoxFox, aby zůstalo navrchu."
+  "Touch button switched on. Restart VoxFox to keep it on top.": "Dotykové tlačítko zapnuto. Restartujte VoxFox, aby zůstalo navrchu.",
+  "Detect language automatically": "Rozpoznat jazyk automaticky",
+  "Languages": "Jazyky",
+  "Language detection": "Rozpoznávání jazyka",
+  "A text is read with the voice of Language 1 or Language 2, whichever language it is in. A text in another language, or a very short text, keeps the language that is active.": "Text se čte hlasem jazyka 1 nebo jazyka 2 podle toho, v jakém jazyce je napsaný. Text v jiném jazyce nebo velmi krátký text zůstane u aktivního jazyka.",
+  "python3-langdetect is installed": "python3-langdetect je nainstalován",
+  "python3-langdetect is not installed yet. It is installed when you turn this on.": "python3-langdetect ještě není nainstalován. Nainstaluje se, když to zapnete.",
+  "Installing python3-langdetect...": "Instaluje se python3-langdetect...",
+  "Could not install python3-langdetect. Install it with your package manager, for example: sudo apt install python3-langdetect": "python3-langdetect se nepodařilo nainstalovat. Nainstalujte ho správcem balíčků, například: sudo apt install python3-langdetect"
 }

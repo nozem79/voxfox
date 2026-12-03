@@ -61,6 +61,7 @@
 # tools genuinely are.
 , withDictation ? true   # faster-whisper + sounddevice + soundfile
 , withXlibFastPath ? true # the optional python3Packages.xlib hover speedup
+, withLangdetect ? true   # automatic language choice between the two slots
 # speech-dispatcher as a second speech engine (6.0). nixpkgs has no
 # python3Packages.speechd: the Python client ships inside the speechd
 # package itself, so its site-packages is added to PYTHONPATH below.
@@ -79,7 +80,7 @@ let
   # multi-line file needs, and a wrong guess there would fail the whole
   # build rather than just this one string, so a plain hardcoded value
   # is the safer choice until someone can verify that on a real system.)
-  version = "6.3.0";
+  version = "6.3.1";
 
   pythonEnv = python3.withPackages (ps: with ps; [
     pygobject3
@@ -89,6 +90,7 @@ let
     pytesseract
   ]
   ++ lib.optionals withDictation [ faster-whisper sounddevice soundfile ]
+  ++ lib.optionals withLangdetect [ langdetect ]
   # NOT fully confirmed against a real nixpkgs evaluation (no `nix` here
   # to check with) -- the source lives at
   # pkgs/development/python-modules/xlib/default.nix, which strongly

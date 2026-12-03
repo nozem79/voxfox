@@ -131,6 +131,8 @@ class VoxFoxApplication(Gtk.Application):
         # must show its window even when the button hides it.
         if not getattr(self, "_touch_started", False):
             self._touch_started = True
+            if self.win.state.get("auto_language"):
+                vf.warm_up()
             GLib.timeout_add(600, lambda: (
                 self.win.apply_touch_button(startup=True), False)[1])
         # Warm up the Piper server in the background so the voice model is

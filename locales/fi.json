@@ -551,5 +551,13 @@
   "Registers the VoxFox shortcuts on your desktop. Change the keys first under Settings → Shortcuts if you like.": "Rekisteröi VoxFox-pikanäppäintä työpöydällesi. Muuta näppäimiä ensin kohdassa Asetukset → Pikanäppäimet halutessasi.",
   "Touch button on/off": "Kosketuspainike päälle/pois",
   "Touch button switched on": "Kosketuspainike otettu käyttöön",
-  "Touch button switched on. Restart VoxFox to keep it on top.": "Kosketuspainike otettu käyttöön. Käynnistä VoxFox uudelleen, jotta se pysyy päällimmäisenä."
+  "Touch button switched on. Restart VoxFox to keep it on top.": "Kosketuspainike otettu käyttöön. Käynnistä VoxFox uudelleen, jotta se pysyy päällimmäisenä.",
+  "Detect language automatically": "Tunnista kieli automaattisesti",
+  "Languages": "Kielet",
+  "Language detection": "Kielentunnistus",
+  "A text is read with the voice of Language 1 or Language 2, whichever language it is in. A text in another language, or a very short text, keeps the language that is active.": "Teksti luetaan kielen 1 tai kielen 2 äänellä sen mukaan, millä kielellä se on kirjoitettu. Toisella kielellä kirjoitettu teksti tai hyvin lyhyt teksti pysyy aktiivisessa kielessä.",
+  "python3-langdetect is installed": "python3-langdetect on asennettu",
+  "python3-langdetect is not installed yet. It is installed when you turn this on.": "python3-langdetectia ei ole vielä asennettu. Se asennetaan, kun otat tämän käyttöön.",
+  "Installing python3-langdetect...": "Asennetaan python3-langdetect...",
+  "Could not install python3-langdetect. Install it with your package manager, for example: sudo apt install python3-langdetect": "python3-langdetectin asennus epäonnistui. Asenna se paketinhallinnalla, esimerkiksi: sudo apt install python3-langdetect"
 }

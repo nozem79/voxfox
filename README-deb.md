@@ -205,7 +205,9 @@ in the menu can switch it on for you (it sets the GNOME
 `toolkit-accessibility` option); restart the target application afterwards.
 Chromium-based browsers additionally need to be launched with
 `--force-renderer-accessibility`.
-Hover is most reliable on GTK and Firefox windows.
+Hover is most reliable on GTK and Firefox windows. It reads only the window
+that is really under the pointer: minimized windows and windows covered by
+another window are skipped (this uses `python3-xlib`).
 
 ## Always on top
 
@@ -254,12 +256,15 @@ emoji, and the status line is a live region. Tested with Orca.
 
 Installed automatically:
 
-- **Required:** `python3`, `python3-gi`, `gir1.2-gtk-4.0`, `gir1.2-glib-2.0`,
-  `python3-pyatspi`, `at-spi2-core`
-- **Recommended (pulled by default):** `xdotool`, `xclip`, `wl-clipboard`,
-  `gnome-screenshot`, `wmctrl`, `python3-pip`, `tesseract-ocr`,
-  `tesseract-ocr-eng`, `tesseract-ocr-nld`, `poppler-utils`, `python3-pil`,
-  `ffmpeg`, `python3-numpy`, `python3-sounddevice`, `python3-soundfile`
+- **Required:** `python3` (3.10 or newer), `python3-gi`,
+  `gir1.2-gtk-4.0` (4.10 or newer), `gir1.2-glib-2.0`, `at-spi2-core`,
+  `python3-pip`, `xdotool`, `wmctrl`, `maim`, `xclip`, `tesseract-ocr`,
+  `poppler-utils`, `pulseaudio-utils`, `ffmpeg`, `libportaudio2`, `libsndfile1`
+- **Recommended (pulled by default):** `python3-pyatspi`, `python3-xlib`,
+  `python3-langdetect`, `tesseract-ocr-eng`, `tesseract-ocr-nld`,
+  `python3-numpy`, `wl-clipboard`, `wtype`, `gnome-screenshot`, `spectacle`,
+  `gir1.2-gtk-3.0`, `gir1.2-gdkpixbuf-2.0`, `python3-gi-cairo`, `grim`, `curl`,
+  `zstd`, `pkexec`, `python3-speechd`
 
 Optional, for Whisper on GPU: the NVIDIA driver, CUDA runtime and cuDNN.
 
@@ -298,7 +303,7 @@ be present). **Test** with `make check` (ruff, compile, pytest).
 
 ```bash
 bash packaging/build-deb.sh                 # makes src/voxfox_<version>_all.deb
-VERSION=6.3.0 bash packaging/build-deb.sh   # build a specific version
+VERSION=6.3.1 bash packaging/build-deb.sh   # build a specific version
 ```
 
 Building needs `dpkg-deb` and `fakeroot`; `make deb` does the same.

@@ -121,16 +121,17 @@ def _frame_of(xid):
     None when python-xlib is not available."""
     try:
         from voxfox_core import pointer
-        disp = pointer.get_xlib_display()
-        if disp is None:
-            return None
-        win = disp.create_resource_object("window", xid)
-        root = disp.screen().root.id
-        while True:
-            tree = win.query_tree()
-            if tree.parent is None or tree.parent.id == root:
-                return win.id
-            win = tree.parent
+        with pointer.xlib_lock:
+            disp = pointer.get_xlib_display()
+            if disp is None:
+                return None
+            win = disp.create_resource_object("window", xid)
+            root = disp.screen().root.id
+            while True:
+                tree = win.query_tree()
+                if tree.parent is None or tree.parent.id == root:
+                    return win.id
+                win = tree.parent
     except Exception:
         return None
 
@@ -148,13 +149,14 @@ def _geometry(xid):
     high: hovering over a settings section read the one above it."""
     try:
         from voxfox_core import pointer
-        disp = pointer.get_xlib_display()
-        if disp is not None:
-            win = disp.create_resource_object("window", xid)
-            root = disp.screen().root
-            origin = root.translate_coords(win, 0, 0)
-            g = win.get_geometry()
-            return (origin.x, origin.y, g.width, g.height)
+        with pointer.xlib_lock:
+            disp = pointer.get_xlib_display()
+            if disp is not None:
+                win = disp.create_resource_object("window", xid)
+                root = disp.screen().root
+                origin = root.translate_coords(win, 0, 0)
+                g = win.get_geometry()
+                return (origin.x, origin.y, g.width, g.height)
     except Exception as e:
         log.debug(f"selfread: Xlib geometry failed: {e}")
     try:

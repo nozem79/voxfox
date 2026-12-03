@@ -20,7 +20,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install test tooling
-        run: pip install pytest ruff
+        run: pip install pytest ruff langdetect
 
       # F = pyflakes-equivalent checks (undefined names, unused imports,
       # duplicate dict keys...); E9 = syntax errors. This is the same

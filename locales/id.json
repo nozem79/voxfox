@@ -551,5 +551,13 @@
   "Registers the VoxFox shortcuts on your desktop. Change the keys first under Settings → Shortcuts if you like.": "Mendaftarkan pintasan VoxFox di desktop Anda. Ubah tombol terlebih dahulu di Pengaturan → Pintasan jika Anda mau.",
   "Touch button on/off": "Tombol sentuh nyala/mati",
   "Touch button switched on": "Tombol sentuh dinyalakan",
-  "Touch button switched on. Restart VoxFox to keep it on top.": "Tombol sentuh dinyalakan. Mulai ulang VoxFox agar tetap di atas."
+  "Touch button switched on. Restart VoxFox to keep it on top.": "Tombol sentuh dinyalakan. Mulai ulang VoxFox agar tetap di atas.",
+  "Detect language automatically": "Deteksi bahasa otomatis",
+  "Languages": "Bahasa",
+  "Language detection": "Deteksi bahasa",
+  "A text is read with the voice of Language 1 or Language 2, whichever language it is in. A text in another language, or a very short text, keeps the language that is active.": "Teks dibacakan dengan suara Bahasa 1 atau Bahasa 2, tergantung bahasa teks tersebut. Teks dalam bahasa lain, atau teks yang sangat pendek, tetap memakai bahasa yang aktif.",
+  "python3-langdetect is installed": "python3-langdetect sudah terpasang",
+  "python3-langdetect is not installed yet. It is installed when you turn this on.": "python3-langdetect belum terpasang. Akan dipasang saat Anda mengaktifkan ini.",
+  "Installing python3-langdetect...": "Memasang python3-langdetect...",
+  "Could not install python3-langdetect. Install it with your package manager, for example: sudo apt install python3-langdetect": "python3-langdetect gagal dipasang. Pasang dengan pengelola paket Anda, misalnya: sudo apt install python3-langdetect"
 }

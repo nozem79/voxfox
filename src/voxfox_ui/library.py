@@ -271,7 +271,7 @@ class LibraryWindow(Gtk.Window):
         entry["offset"] = target
         threading.Thread(
             target=vf.speak,
-            args=(text, self.win._active_cfg(), target, name),
+            args=(text, self.win._cfg_for_text(text), target, name),
             daemon=True).start()
         self.win._sync_pause_btn()
         self._refresh_row(name)
@@ -291,7 +291,7 @@ class LibraryWindow(Gtk.Window):
         self.win.set_current_document(name, self.folder)
         threading.Thread(
             target=vf.speak,
-            args=(text, self.win._active_cfg(), offset, name),
+            args=(text, self.win._cfg_for_text(text), offset, name),
             daemon=True).start()
         self.win._sync_pause_btn()
         self.win.set_status(_("Reading...") if not resume or not offset

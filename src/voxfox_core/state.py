@@ -67,6 +67,9 @@ DEFAULT_STATE = {
     # Join lines that are merely word-wrapped (OCR output, copied PDF text) into
     # flowing paragraphs before reading, so TTS only pauses at real paragraphs.
     "merge_lines": True,
+    # Read a text with the slot (1 or 2) whose language it is in. Needs the
+    # optional python3-langdetect; see voxfox_core.langpick.
+    "auto_language": False,
     # Per-language pronunciation dictionary: { piper_language_name: {word: respelling} }.
     # Applied to text before it is sent to Piper TTS.
     "pronunciations": {},
@@ -210,6 +213,7 @@ def load_state():
             w.setdefault("max_record_seconds",
                          DEFAULT_STATE["whisper"]["max_record_seconds"])
             s.setdefault("merge_lines",  DEFAULT_STATE["merge_lines"])
+            s["auto_language"] = bool(s.get("auto_language", False))
             s.setdefault("pronunciations", {})
             s.setdefault("win_pos", None)
             # 5.0: stay-on-top and the document library.

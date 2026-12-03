@@ -551,5 +551,13 @@
   "Registers the VoxFox shortcuts on your desktop. Change the keys first under Settings → Shortcuts if you like.": "Regisztrálja a VoxFox-gyorsbillentyűt az asztali környezetben. Ha szeretnéd, előbb módosítsd a billentyűket itt: Beállítások → Gyorsbillentyűk.",
   "Touch button on/off": "Érintőgomb be/ki",
   "Touch button switched on": "Érintőgomb bekapcsolva",
-  "Touch button switched on. Restart VoxFox to keep it on top.": "Érintőgomb bekapcsolva. Indítsd újra a VoxFoxot, hogy felül maradjon."
+  "Touch button switched on. Restart VoxFox to keep it on top.": "Érintőgomb bekapcsolva. Indítsd újra a VoxFoxot, hogy felül maradjon.",
+  "Detect language automatically": "Nyelv automatikus felismerése",
+  "Languages": "Nyelvek",
+  "Language detection": "Nyelvfelismerés",
+  "A text is read with the voice of Language 1 or Language 2, whichever language it is in. A text in another language, or a very short text, keeps the language that is active.": "A szöveg az 1. vagy a 2. nyelv hangján szólal meg, attól függően, milyen nyelven íródott. Más nyelvű vagy nagyon rövid szöveg az aktív nyelvnél marad.",
+  "python3-langdetect is installed": "A python3-langdetect telepítve van",
+  "python3-langdetect is not installed yet. It is installed when you turn this on.": "A python3-langdetect még nincs telepítve. A bekapcsolásakor települ.",
+  "Installing python3-langdetect...": "A python3-langdetect telepítése...",
+  "Could not install python3-langdetect. Install it with your package manager, for example: sudo apt install python3-langdetect": "A python3-langdetect telepítése nem sikerült. Telepítse a csomagkezelővel, például: sudo apt install python3-langdetect"
 }

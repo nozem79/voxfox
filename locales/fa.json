@@ -551,5 +551,13 @@
   "Registers the VoxFox shortcuts on your desktop. Change the keys first under Settings → Shortcuts if you like.": "میان‌بر VoxFox را روی دسکتاپ شما ثبت می‌کند. در صورت تمایل ابتدا کلیدها را در تنظیمات ← میان‌برها تغییر دهید.",
   "Touch button on/off": "روشن/خاموش کردن دکمهٔ لمسی",
   "Touch button switched on": "دکمهٔ لمسی روشن شد",
-  "Touch button switched on. Restart VoxFox to keep it on top.": "دکمهٔ لمسی روشن شد. برای ماندن آن در بالا، VoxFox را دوباره اجرا کنید."
+  "Touch button switched on. Restart VoxFox to keep it on top.": "دکمهٔ لمسی روشن شد. برای ماندن آن در بالا، VoxFox را دوباره اجرا کنید.",
+  "Detect language automatically": "تشخیص خودکار زبان",
+  "Languages": "زبان‌ها",
+  "Language detection": "تشخیص زبان",
+  "A text is read with the voice of Language 1 or Language 2, whichever language it is in. A text in another language, or a very short text, keeps the language that is active.": "هر متن با صدای زبان ۱ یا زبان ۲ خوانده می‌شود، بسته به اینکه به چه زبانی نوشته شده است. متنی به زبان دیگر یا متن بسیار کوتاه با زبان فعال خوانده می‌شود.",
+  "python3-langdetect is installed": "python3-langdetect نصب شده است",
+  "python3-langdetect is not installed yet. It is installed when you turn this on.": "python3-langdetect هنوز نصب نشده است. با روشن کردن این گزینه نصب می‌شود.",
+  "Installing python3-langdetect...": "در حال نصب python3-langdetect...",
+  "Could not install python3-langdetect. Install it with your package manager, for example: sudo apt install python3-langdetect": "نصب python3-langdetect انجام نشد. آن را با مدیر بسته‌ها نصب کنید، مثلاً: sudo apt install python3-langdetect"
 }

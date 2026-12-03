@@ -62,7 +62,7 @@ class ReadingActions:
 
     def _after_read_selection(self, text):
         if len(text) >= 2:
-            cfg = self._active_cfg()
+            cfg = self._cfg_for_text(text)
             vf.add_history("read", text)
             threading.Thread(target=vf.speak, args=(text, cfg),
                              daemon=True).start()
@@ -297,7 +297,7 @@ class ReadingActions:
         if vf.merge_enabled():
             text = vf.merge_wrapped_lines(text)
         vf.add_history("read", text)
-        threading.Thread(target=vf.speak, args=(text, self._active_cfg()),
+        threading.Thread(target=vf.speak, args=(text, self._cfg_for_text(text)),
                          daemon=True).start()
         self._sync_pause_btn()
         status = _("Reading...")

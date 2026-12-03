@@ -551,5 +551,13 @@
   "Registers the VoxFox shortcuts on your desktop. Change the keys first under Settings → Shortcuts if you like.": "Înregistrează scurtături VoxFox pe desktopul tău. Schimbă mai întâi tastele în Setări → Scurtături dacă dorești.",
   "Touch button on/off": "Buton tactil pornit/oprit",
   "Touch button switched on": "Butonul tactil a fost pornit",
-  "Touch button switched on. Restart VoxFox to keep it on top.": "Butonul tactil a fost pornit. Repornește VoxFox ca să rămână deasupra."
+  "Touch button switched on. Restart VoxFox to keep it on top.": "Butonul tactil a fost pornit. Repornește VoxFox ca să rămână deasupra.",
+  "Detect language automatically": "Detectează limba automat",
+  "Languages": "Limbi",
+  "Language detection": "Detectarea limbii",
+  "A text is read with the voice of Language 1 or Language 2, whichever language it is in. A text in another language, or a very short text, keeps the language that is active.": "Un text este citit cu vocea limbii 1 sau a limbii 2, în funcție de limba în care este scris. Un text în altă limbă sau un text foarte scurt rămâne la limba activă.",
+  "python3-langdetect is installed": "python3-langdetect este instalat",
+  "python3-langdetect is not installed yet. It is installed when you turn this on.": "python3-langdetect nu este încă instalat. Se instalează când activezi această opțiune.",
+  "Installing python3-langdetect...": "Se instalează python3-langdetect...",
+  "Could not install python3-langdetect. Install it with your package manager, for example: sudo apt install python3-langdetect": "Nu s-a putut instala python3-langdetect. Instalează-l cu managerul de pachete, de exemplu: sudo apt install python3-langdetect"
 }

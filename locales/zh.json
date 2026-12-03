@@ -551,5 +551,13 @@
   "Registers the VoxFox shortcuts on your desktop. Change the keys first under Settings → Shortcuts if you like.": "在你的桌面上注册 VoxFox 的快捷键。如有需要，可先在“设置 → 快捷键”中更改按键。",
   "Touch button on/off": "触摸按钮开/关",
   "Touch button switched on": "已开启触摸按钮",
-  "Touch button switched on. Restart VoxFox to keep it on top.": "已开启触摸按钮。请重新启动 VoxFox 以使其保持在最上层。"
+  "Touch button switched on. Restart VoxFox to keep it on top.": "已开启触摸按钮。请重新启动 VoxFox 以使其保持在最上层。",
+  "Detect language automatically": "自动检测语言",
+  "Languages": "语言",
+  "Language detection": "语言检测",
+  "A text is read with the voice of Language 1 or Language 2, whichever language it is in. A text in another language, or a very short text, keeps the language that is active.": "文本会根据所用语言，用语言 1 或语言 2 的声音朗读。其他语言的文本或很短的文本，仍使用当前的语言。",
+  "python3-langdetect is installed": "已安装 python3-langdetect",
+  "python3-langdetect is not installed yet. It is installed when you turn this on.": "尚未安装 python3-langdetect。开启此项时会自动安装。",
+  "Installing python3-langdetect...": "正在安装 python3-langdetect...",
+  "Could not install python3-langdetect. Install it with your package manager, for example: sudo apt install python3-langdetect": "无法安装 python3-langdetect。请用包管理器安装，例如：sudo apt install python3-langdetect"
 }

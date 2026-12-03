@@ -551,5 +551,13 @@
   "Registers the VoxFox shortcuts on your desktop. Change the keys first under Settings → Shortcuts if you like.": "Masaüstünde VoxFox kısayolunu kaydeder. İstersen önce Ayarlar → Kısayollar'dan tuşları değiştir.",
   "Touch button on/off": "Dokunmatik düğme aç/kapat",
   "Touch button switched on": "Dokunmatik düğme açıldı",
-  "Touch button switched on. Restart VoxFox to keep it on top.": "Dokunmatik düğme açıldı. Üstte kalması için VoxFox'u yeniden başlatın."
+  "Touch button switched on. Restart VoxFox to keep it on top.": "Dokunmatik düğme açıldı. Üstte kalması için VoxFox'u yeniden başlatın.",
+  "Detect language automatically": "Dili otomatik algıla",
+  "Languages": "Diller",
+  "Language detection": "Dil algılama",
+  "A text is read with the voice of Language 1 or Language 2, whichever language it is in. A text in another language, or a very short text, keeps the language that is active.": "Bir metin, yazıldığı dile göre 1. dilin veya 2. dilin sesiyle okunur. Başka bir dildeki metin ya da çok kısa bir metin etkin dilde kalır.",
+  "python3-langdetect is installed": "python3-langdetect kurulu",
+  "python3-langdetect is not installed yet. It is installed when you turn this on.": "python3-langdetect henüz kurulu değil. Bunu açtığınızda kurulur.",
+  "Installing python3-langdetect...": "python3-langdetect kuruluyor...",
+  "Could not install python3-langdetect. Install it with your package manager, for example: sudo apt install python3-langdetect": "python3-langdetect kurulamadı. Paket yöneticinizle kurun, örneğin: sudo apt install python3-langdetect"
 }

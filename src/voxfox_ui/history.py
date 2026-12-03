@@ -132,7 +132,7 @@ class HistoryWindow(Gtk.Window):
         return row
 
     def _read(self, text):
-        threading.Thread(target=vf.speak, args=(text, self.win._active_cfg()),
+        threading.Thread(target=vf.speak, args=(text, self.win._cfg_for_text(text)),
                          daemon=True).start()
         self.win.set_status(_("Re-reading from history"))
 

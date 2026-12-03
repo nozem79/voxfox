@@ -1,3 +1,31 @@
+## 6.3.1
+
+A fix for hover reading and a new option for automatic language detection.
+
+- **Hover reads the window under the mouse.** Hover reading could read
+  something other than what was under the pointer, including windows that
+  were minimized. VoxFox now asks the X server which window is really under
+  the pointer, no longer falls back to the active window, and skips
+  minimized windows and windows that another window covers. This needs
+  `python3-xlib`; without it VoxFox does what it did before, minus the
+  fallback to the active window.
+- **Detect language automatically.** A new option under Settings, Languages.
+  With it on, VoxFox reads each text with the slot (1 or 2) whose language it
+  is in. Only the two slot languages are candidates; a text in a third
+  language, a very short text or an unclear case keeps the active slot. It
+  applies to reading a selection, a page, a scan, the Library and the History,
+  not to hover reading or typing aloud. It needs `python3-langdetect`: the deb
+  and rpm recommend it, and VoxFox installs it for you (version 1.0.9, for
+  your user only) when you turn the option on and it is missing. Its language
+  data is loaded in the background at start, so the first text is not slower.
+- **Hover reading and VoxFox's own windows no longer share the X connection
+  at the same moment.** Reading a VoxFox window happens on the main thread
+  and hover on its own thread; both use one python-xlib connection, which is
+  not safe to use from two threads at once. A lock now keeps them apart.
+- **One Languages page in Settings.** Language 1 and Language 2 used to be two
+  separate pages. They are now two tabs on one Languages page, under the new
+  language detection option.
+
 ## 6.3.0
 
 New ways to dictate, a floating touch button, and fixes for Ubuntu 26.10.

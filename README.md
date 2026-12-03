@@ -116,9 +116,9 @@ progress of any download in flight.
 | Type      | Open Type and speak (hidden by default; also in the menu) |
 | Language  | Switch between Language 1 and Language 2                 |
 
-Settings is a list of sections on the left: *Language 1*, *Language 2*,
+Settings is a list of sections on the left: *Languages*,
 *Pronunciation*, *Dictation*, *Translation and AI*, *Shortcuts*,
-*Appearance* and *General*. Changes are saved straight away.
+*Appearance*, *Touch button* and *General*. Changes are saved straight away.
 
 ## Reading text aloud
 
@@ -139,6 +139,7 @@ with its own language, voice and speed. The language-switch button flips
 between them in one click, which is much faster than reopening a picker when you
 regularly read in two languages. The interface language follows Slot 1. When
 you change a slot's language, VoxFox picks the best voice for it by itself.
+Both slots are set under Settings, Languages, each on its own tab.
 
 Each slot has a **speech engine**:
 
@@ -153,6 +154,17 @@ Each slot has a **speech engine**:
 Every slot also has a **preview**: type a sentence (it starts as "This is a
 sample voice. Does this sound good?" in the slot's language) and press
 **Play** to hear the voice with the current speed and pitch.
+
+### Detect language automatically
+
+Turn on **Detect language automatically** under Settings, Languages, and VoxFox
+reads each text with the slot whose language it is in. Only the two slot languages are
+candidates: with English in slot 1 and Dutch in slot 2, an English text uses
+slot 1 and a Dutch text slot 2. A text in a third language, a very short text
+or an unclear case uses the slot that is active. Hover reading and typing aloud
+are not affected. This needs the small package `python3-langdetect`. The deb and rpm
+recommend it, so it is normally installed already; if not, VoxFox installs it
+when you turn the option on.
 
 ## Pronunciation dictionary
 
@@ -503,6 +515,12 @@ accessibility-poor websites. It works best on X11 and XWayland; on pure Wayland
 it depends on AT-SPI events, which not every app emits, so some windows do
 nothing. Toggle with **Mouse**, `--hover-toggle`, or your shortcut.
 
+Only the window that is really under the pointer is read: minimized windows
+and windows covered by another window are skipped (this uses `python3-xlib`).
+Chrome, Chromium and other Chromium-based browsers only share their page
+text when started with `--force-renderer-accessibility`, or when
+accessibility is switched on in `chrome://accessibility`.
+
 Hover reading also works on VoxFox's own windows — the buttons, the menu,
 every section of Settings and the tiles of Type and speak — and keyboard focus
 moving inside them is read too.
@@ -694,7 +712,8 @@ Recommended (enable specific features): `tesseract-ocr` + language packs and
 `poppler-utils` (OCR), `xdotool` (typing dictation on X11), `wmctrl`
 (always-on-top), `gnome-screenshot`/`spectacle` (region select),
 `wl-clipboard`/`wtype` (clipboard and typing on Wayland), `python3-pip`
-(installing faster-whisper), and audio libraries.
+(installing faster-whisper), `python3-xlib` (hover reads the right window),
+`python3-langdetect` (detect language automatically), and audio libraries.
 
 Downloaded per user on first use: the Piper engine and voices, and
 `faster-whisper` for local dictation.

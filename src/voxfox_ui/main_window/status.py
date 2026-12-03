@@ -44,6 +44,12 @@ class StatusMixin:
     def _active_cfg(self):
         return self.state[self._active_slot()]
 
+    def _cfg_for_text(self, text):
+        """The voice settings to read `text` with: the active slot, or, with
+        "Detect language automatically" on, the slot (1 or 2) whose language
+        the text is in."""
+        return vf.cfg_for_text(text, self.state, self._active_slot())
+
     def set_status(self, msg, duration=2000):
         # Each new message bumps the sequence number, so a hide-timer from an
         # older message can't wipe a newer one early.

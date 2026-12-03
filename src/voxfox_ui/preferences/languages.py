@@ -41,6 +41,95 @@ class LanguagesSection:
     the voice preview.
     """
 
+    # ── language detection + the two slots on one page ───────────────────────
+    def _slots_notebook(self):
+        """Language 1 and Language 2 as two tabs, each with its own settings."""
+        nb = Gtk.Notebook()
+        set_accessible_label(nb, _("Languages"))
+        for slot, n in (("slot1", 1), ("slot2", 2)):
+            lang = self.state[slot].get("lang", "")
+            native = vf.piper_lang_native(lang) if lang else ""
+            title = f"{_('Language')} {n}: {native}" if native else f"{_('Language')} {n}"
+            page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+            for m in ("top", "bottom", "start", "end"):
+                getattr(page, f"set_margin_{m}")(10)
+            group = self._slot_group(slot, f"{_('Language')} {n}")
+            group.set_label(None)        # the tab already says which language
+            page.append(group)
+            nb.append_page(page, Gtk.Label(label=title))
+        return nb
+
+    def _detect_group(self):
+        """The switch for reading each text in the slot whose language it is in."""
+        frame = Gtk.Frame(label=_("Language detection"))
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        frame.set_child(box)
+
+        self.detect_chk = Gtk.CheckButton(label=_("Detect language automatically"))
+        self.detect_chk.set_active(bool(self.state.get("auto_language", False))
+                                   and vf.auto_language_available())
+        self.detect_chk.connect("toggled", self._on_detect_toggled)
+        box.append(self.detect_chk)
+
+        desc = Gtk.Label(xalign=0.0, wrap=True)
+        desc.add_css_class("dim-label")
+        desc.set_text(_("A text is read with the voice of Language 1 or Language 2, "
+                        "whichever language it is in. A text in another language, "
+                        "or a very short text, keeps the language that is active."))
+        box.append(desc)
+
+        self.detect_status = Gtk.Label(xalign=0.0, wrap=True)
+        box.append(self.detect_status)
+        self._show_detect_status()
+        return frame
+
+    def _show_detect_status(self, text=None):
+        if text is None:
+            text = (_("python3-langdetect is installed")
+                    if vf.auto_language_available()
+                    else _("python3-langdetect is not installed yet. It is installed when you turn this on."))
+        self.detect_status.set_text(text)
+
+    def _on_detect_toggled(self, btn):
+        on = btn.get_active()
+        if on and not vf.auto_language_available():
+            self._install_langdetect()
+            return
+        self.state["auto_language"] = on
+        vf.save_state(self.state)
+        if on:
+            vf.warm_up()
+
+    def _install_langdetect(self):
+        """Turning detection on without python3-langdetect: install it with pip
+        for this user, then switch on (or back off when that fails)."""
+        from voxfox_ui.setup import have_pip, pip_install
+        self.detect_chk.set_sensitive(False)
+        self._show_detect_status(_("Installing python3-langdetect..."))
+
+        def work():
+            ok = have_pip() and pip_install([vf.langpick.PIP_SPEC])
+            ok = ok and vf.reload_langdetect()
+            GLib.idle_add(done, ok)
+
+        def done(ok):
+            self.detect_chk.set_sensitive(True)
+            if ok:
+                self.state["auto_language"] = True
+                vf.save_state(self.state)
+                vf.warm_up()
+                self._show_detect_status()
+            else:
+                self.detect_chk.handler_block_by_func(self._on_detect_toggled)
+                self.detect_chk.set_active(False)
+                self.detect_chk.handler_unblock_by_func(self._on_detect_toggled)
+                self._show_detect_status(_(
+                    "Could not install python3-langdetect. Install it with your "
+                    "package manager, for example: sudo apt install python3-langdetect"))
+            return False
+
+        threading.Thread(target=work, daemon=True).start()
+
     # ── per-slot language + engine + voice + speed ───────────────────────────
     def _slot_group(self, slot, title):
         cfg = self.state[slot]
