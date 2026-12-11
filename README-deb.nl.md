@@ -319,7 +319,7 @@ draaien):
 
 ```bash
 bash packaging/build-deb.sh                 # maakt src/voxfox_<versie>_all.deb
-VERSION=6.3.1 bash packaging/build-deb.sh   # bouw een specifieke versie
+VERSION=6.3.2 bash packaging/build-deb.sh   # bouw een specifieke versie
 ```
 
 Voor het bouwen heb je `dpkg-deb` en `fakeroot` nodig; `make deb` doet hetzelfde.
@@ -347,13 +347,30 @@ Voor het bouwen heb je `dpkg-deb` en `fakeroot` nodig; `make deb` doet hetzelfde
 
 ## Verwijderen
 
+Alleen het programma verwijderen:
+
 ```bash
-sudo apt remove voxfox
+sudo apt remove voxfox      # Fedora: sudo dnf remove voxfox
 ```
 
-Gebruikersgegevens in `~/.piper`, `~/.config/voxfox_state.json` en de
-Whisper-cache blijven staan; verwijder die handmatig als je helemaal schoon wilt
-beginnen.
+Je instellingen, de Piper-stemmen en de sneltoetsen blijven dan staan. Om VoxFox
+helemaal te verwijderen, oude en nieuwe versies, gebruik je het
+verwijderscript. Start het als jezelf, niet met sudo; het vraagt zelf om sudo:
+
+```bash
+bash packaging/uninstall-voxfox.sh --dry-run   # eerst kijken wat het zou verwijderen
+bash packaging/uninstall-voxfox.sh
+```
+
+Het verwijdert het pakket (deb of rpm), bestanden van oudere versies, de
+sneltoetsen die VoxFox heeft ingesteld, de instellingen, de Piper-engine en
+alle Piper-stemmen die VoxFox heeft gedownload. Het laat eerst alles zien en
+vraagt of je door wilt gaan. Deze onderdelen verwijdert het alleen als je ja
+zegt, of met een optie: Piper-stemmen van andere programma's die het vindt, de
+Whisper- en Parakeet-modellen (`--with-whisper`), de Python-pakketten die
+VoxFox voor jouw gebruiker installeerde (`--with-python`) en je
+VoxFox-documenten (`--with-documents`). `--all` neemt ze allemaal mee, `--yes`
+vraagt niets. Ollama, Tesseract en speech-dispatcher blijven altijd staan.
 
 ## Licentie
 

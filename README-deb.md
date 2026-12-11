@@ -303,7 +303,7 @@ be present). **Test** with `make check` (ruff, compile, pytest).
 
 ```bash
 bash packaging/build-deb.sh                 # makes src/voxfox_<version>_all.deb
-VERSION=6.3.1 bash packaging/build-deb.sh   # build a specific version
+VERSION=6.3.2 bash packaging/build-deb.sh   # build a specific version
 ```
 
 Building needs `dpkg-deb` and `fakeroot`; `make deb` does the same.
@@ -330,12 +330,30 @@ Building needs `dpkg-deb` and `fakeroot`; `make deb` does the same.
 
 ## Uninstall
 
+To remove only the program:
+
 ```bash
-sudo apt remove voxfox
+sudo apt remove voxfox      # Fedora: sudo dnf remove voxfox
 ```
 
-Per-user data in `~/.piper`, `~/.config/voxfox_state.json` and the Whisper
-cache is left in place; remove it by hand if you want a clean slate.
+Your settings, the Piper voices and the keyboard shortcuts then stay. To remove
+VoxFox completely, old and new versions, use the uninstall script. Run it as
+yourself, not with sudo; it asks for sudo itself:
+
+```bash
+bash packaging/uninstall-voxfox.sh --dry-run   # first see what it would remove
+bash packaging/uninstall-voxfox.sh
+```
+
+It removes the package (deb or rpm), files left by older versions, the
+keyboard shortcuts VoxFox installed, the settings, the Piper engine and all
+Piper voices VoxFox downloaded. It shows everything first and asks before it
+starts. These parts it only removes when you say yes, or with an option:
+Piper voices of other programs it finds, the Whisper and Parakeet models
+(`--with-whisper`), the Python packages VoxFox installed for your user
+(`--with-python`) and your VoxFox documents (`--with-documents`). `--all` takes
+all of these, `--yes` asks nothing. Ollama, Tesseract and speech-dispatcher are
+never touched.
 
 ## License
 

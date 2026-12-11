@@ -1,3 +1,26 @@
+## 6.3.2
+
+Piper speaks again with newly downloaded voices, and a new uninstall script.
+
+- **Piper is silent with newly downloaded voices.** The voice files on Hugging
+  Face now list phonemes of more than one character, meant for newer Piper
+  versions. The Piper engine VoxFox uses (1.2.0) then refuses the whole voice,
+  so reading looked busy but made no sound. VoxFox now drops those entries
+  from the voice file before Piper starts; Piper 1.2.0 never produces those
+  phonemes, so nothing is lost. Voices that were already downloaded are fixed
+  the first time they are used.
+- **Piper errors end up in the log.** What Piper writes when it stops is now
+  logged, instead of being thrown away.
+- **New uninstall script.** `packaging/uninstall-voxfox.sh` replaces
+  `uninstall-clean.sh` and removes VoxFox completely, old and new versions:
+  the deb or rpm package, files left by older or hand-made installs, the
+  keyboard shortcuts VoxFox installed (GNOME, Cinnamon, KDE, XFCE, LXQt), the
+  settings and cache, and the Piper engine with all Piper voices. On request it
+  also removes Piper voices of other programs, the Whisper and Parakeet
+  models, the Python packages VoxFox installed for the user, and the VoxFox
+  documents. It shows everything first, has a `--dry-run`, and never touches
+  Ollama, Tesseract, speech-dispatcher or system Python packages.
+
 ## 6.3.1
 
 A fix for hover reading and a new option for automatic language detection.

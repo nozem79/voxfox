@@ -796,9 +796,8 @@ Packaging and release helpers live in `packaging/`:
   and pasting its output over the `PIPER_SHA256` block.
 - `packaging/merge_dict.py` merges community pronunciation submissions (a CSV
   of `taal;woord;uitspraak`) into the bundled dictionaries in `dicts/`.
-- `packaging/uninstall-clean.sh` removes the installed package plus every
-  settings/voices/cache location above, for testing a genuinely clean
-  install. Asks for confirmation first.
+- `packaging/uninstall-voxfox.sh` removes VoxFox completely, old and new
+  versions, for testing a genuinely clean install; see Uninstall below.
 - Icons live in `icons/hicolor/scalable/actions/` as `voxfox-<id>-symbolic.svg`,
   loaded via `Gtk.Image.new_from_icon_name` at a fixed pixel size set in code.
   Only `viewBox="0 0 24 24"` on the root `<svg>` element, no `width`/`height`
@@ -862,18 +861,30 @@ reading.
 
 ## Uninstall
 
-```bash
-sudo apt remove voxfox
-```
-
-Per-user data (settings, history, downloaded voices, cached Whisper models)
-lives under your home directory and is left untouched; remove it manually if you
-want a clean slate:
+To remove only the program:
 
 ```bash
-rm -rf ~/.piper ~/.config/voxfox ~/.local/share/voxfox ~/.cache/voxfox
-# older versions also used ~/.config/voxfox_state.json and ~/.config/voxfox_history.json
+sudo apt remove voxfox      # Fedora: sudo dnf remove voxfox
 ```
+
+Your settings, the Piper voices and the keyboard shortcuts then stay. To remove
+VoxFox completely, old and new versions, use the uninstall script. Run it as
+yourself, not with sudo; it asks for sudo itself:
+
+```bash
+bash packaging/uninstall-voxfox.sh --dry-run   # first see what it would remove
+bash packaging/uninstall-voxfox.sh
+```
+
+It removes the package (deb or rpm), files left by older versions, the
+keyboard shortcuts VoxFox installed, the settings, the Piper engine and all
+Piper voices VoxFox downloaded. It shows everything first and asks before it
+starts. These parts it only removes when you say yes, or with an option:
+Piper voices of other programs it finds, the Whisper and Parakeet models
+(`--with-whisper`), the Python packages VoxFox installed for your user
+(`--with-python`) and your VoxFox documents (`--with-documents`). `--all` takes
+all of these, `--yes` asks nothing. Ollama, Tesseract and speech-dispatcher are
+never touched.
 
 ## License
 

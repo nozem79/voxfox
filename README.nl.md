@@ -830,9 +830,9 @@ Scripts voor verpakken en uitbrengen staan in `packaging/`:
   `PIPER_SHA256`-blok.
 - `packaging/merge_dict.py` voegt aangedragen uitspraakwoorden (een CSV van
   `taal;woord;uitspraak`) samen in de meegeleverde woordenboeken in `dicts/`.
-- `packaging/uninstall-clean.sh` verwijdert het geïnstalleerde pakket plus
-  alle instellingen-/stemmen-/cachelocaties hierboven, voor het testen van
-  een echt schone installatie. Vraagt eerst om bevestiging.
+- `packaging/uninstall-voxfox.sh` verwijdert VoxFox helemaal, oude en nieuwe
+  versies, voor het testen van een echt schone installatie; zie Verwijderen
+  hieronder.
 - Iconen staan in `icons/hicolor/scalable/actions/` als
   `voxfox-<id>-symbolic.svg`, geladen via `Gtk.Image.new_from_icon_name` op
   een vaste pixelgrootte die in de code staat. Alleen `viewBox="0 0 24 24"`
@@ -902,18 +902,30 @@ naargelang de tekst die je leest.
 
 ## Verwijderen
 
-```bash
-sudo apt remove voxfox
-```
-
-Gebruikersgegevens (instellingen, geschiedenis, gedownloade stemmen, gecachete
-Whisper-modellen) staan in je thuismap en blijven ongemoeid; verwijder ze
-handmatig voor een schone start:
+Alleen het programma verwijderen:
 
 ```bash
-rm -rf ~/.piper ~/.config/voxfox ~/.local/share/voxfox ~/.cache/voxfox
-# oudere versies gebruikten ook ~/.config/voxfox_state.json en ~/.config/voxfox_history.json
+sudo apt remove voxfox      # Fedora: sudo dnf remove voxfox
 ```
+
+Je instellingen, de Piper-stemmen en de sneltoetsen blijven dan staan. Om VoxFox
+helemaal te verwijderen, oude en nieuwe versies, gebruik je het
+verwijderscript. Start het als jezelf, niet met sudo; het vraagt zelf om sudo:
+
+```bash
+bash packaging/uninstall-voxfox.sh --dry-run   # eerst kijken wat het zou verwijderen
+bash packaging/uninstall-voxfox.sh
+```
+
+Het verwijdert het pakket (deb of rpm), bestanden van oudere versies, de
+sneltoetsen die VoxFox heeft ingesteld, de instellingen, de Piper-engine en
+alle Piper-stemmen die VoxFox heeft gedownload. Het laat eerst alles zien en
+vraagt of je door wilt gaan. Deze onderdelen verwijdert het alleen als je ja
+zegt, of met een optie: Piper-stemmen van andere programma's die het vindt, de
+Whisper- en Parakeet-modellen (`--with-whisper`), de Python-pakketten die
+VoxFox voor jouw gebruiker installeerde (`--with-python`) en je
+VoxFox-documenten (`--with-documents`). `--all` neemt ze allemaal mee, `--yes`
+vraagt niets. Ollama, Tesseract en speech-dispatcher blijven altijd staan.
 
 ## Licentie
 

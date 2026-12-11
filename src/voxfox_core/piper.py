@@ -18,11 +18,64 @@
 model loaded between utterances.
 """
 
-import os, subprocess, tempfile, threading
+import json, os, subprocess, tempfile, threading
 from .common import PIPER_BIN, PIPER_DIR, log, ram_tmpdir
 
 
 # ── Persistent Piper server ────────────────────────────────────────────────────
+
+def make_voice_config_compatible(path):
+    """Make a voice's .onnx.json readable for the Piper engine VoxFox uses.
+
+    Newer voice files on Hugging Face list phonemes of more than one
+    character (for newer Piper versions). The Piper 1.2.0 engine refuses the
+    whole voice when it sees one ("is not a single codepoint") and says
+    nothing else, so there is no sound. Its own phonemizer only ever produces
+    single characters, so those entries are never used by it: dropping them
+    keeps the voice exactly as it sounded before. Returns True when the file
+    was changed. Safe to call every time; a file that is fine is not written.
+    """
+    try:
+        with open(path, encoding="utf-8") as f:
+            cfg = json.load(f)
+    except Exception:
+        return False
+    changed = False
+    for key in ("phoneme_id_map", "phoneme_silence"):
+        table = cfg.get(key)
+        if isinstance(table, dict):
+            bad = [k for k in table if len(k) != 1]
+            for k in bad:
+                del table[k]
+            changed = changed or bool(bad)
+    pmap = cfg.get("phoneme_map")
+    if isinstance(pmap, dict):
+        for k in list(pmap):
+            vals = pmap[k] if isinstance(pmap[k], list) else []
+            keep = [v for v in vals if isinstance(v, str) and len(v) == 1]
+            if len(k) != 1 or not keep:
+                del pmap[k]
+                changed = True
+            elif keep != vals:
+                pmap[k] = keep
+                changed = True
+    if not changed:
+        return False
+    tmp = path + ".tmp"
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(cfg, f, ensure_ascii=False, indent=2)
+        os.replace(tmp, path)
+        log.info(f"Voice file made compatible with Piper 1.2.0: {os.path.basename(path)}")
+        return True
+    except Exception as e:
+        log.error(f"Could not adjust voice file {path}: {e}")
+        try:
+            os.unlink(tmp)
+        except Exception:
+            pass
+        return False
+
 
 class _PiperServer:
     """Keep a Piper process alive between synthesis calls so the ONNX model
@@ -62,6 +115,7 @@ class _PiperServer:
 
     def _start(self, model, length_scale, sentence_silence):
         self._stop()
+        make_voice_config_compatible(model + ".json")
         self._outdir = tempfile.mkdtemp(prefix="voxfox_piper_",
                                         dir=ram_tmpdir())
         key = (model, length_scale, sentence_silence)
@@ -79,7 +133,7 @@ class _PiperServer:
                 cmd,
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
-                stderr=subprocess.DEVNULL,
+                stderr=self._open_stderr(),
                 env=self._env or self._build_env(),
             )
             self._key = key
@@ -117,6 +171,25 @@ class _PiperServer:
                 pass
             self._outdir = None
 
+    def _open_stderr(self):
+        """Piper's error output goes to a file next to its wavs, so a voice it
+        cannot load ends up in the log instead of nowhere."""
+        try:
+            return open(os.path.join(self._outdir, "piper-stderr.txt"), "wb")
+        except Exception:
+            return subprocess.DEVNULL
+
+    def _log_stderr(self, why):
+        """Log the last lines Piper wrote to stderr, with the reason."""
+        tail = ""
+        try:
+            with open(os.path.join(self._outdir or "", "piper-stderr.txt"),
+                      "rb") as f:
+                tail = f.read()[-1500:].decode("utf-8", "replace").strip()
+        except Exception:
+            pass
+        log.error(f"Piper: {why}" + (f": {tail}" if tail else ""))
+
     def synth(self, text, model, length_scale, sentence_silence, stop_evt=None):
         """Synthesise `text` and return a WAV path (caller must delete it),
         or None on failure. Restarts Piper if the key changed or it crashed.
@@ -136,7 +209,7 @@ class _PiperServer:
                 self._proc.stdin.write(payload.encode("utf-8"))
                 self._proc.stdin.flush()
             except OSError as e:
-                log.debug(f"Piper stdin write failed: {e}; restarting")
+                self._log_stderr(f"could not take text ({e})")
                 self._stop()
                 return None
             # Read the filename Piper writes to stdout when done
@@ -147,7 +220,7 @@ class _PiperServer:
                 self._stop()
                 return None
             if not line:
-                log.debug("Piper server died (empty stdout)")
+                self._log_stderr("stopped without making speech")
                 self._stop()
                 return None
             wav_path = line.decode("utf-8", errors="replace").strip()
@@ -184,6 +257,7 @@ def shutdown_piper():
 
 
 __all__ = [
+    "make_voice_config_compatible",
     "piper_server",
     "shutdown_piper",
 ]
