@@ -745,7 +745,8 @@ en `poppler-utils` (OCR), `xdotool` (dicteren typen op X11), `wmctrl`
 (altijd-bovenop), `gnome-screenshot`/`spectacle` (schermgebied kiezen),
 `wl-clipboard`/`wtype` (klembord en typen op Wayland), `python3-pip`
 (faster-whisper installeren), `python3-xlib` (hover leest het juiste venster),
-`python3-langdetect` (taal automatisch herkennen) en audiobibliotheken.
+`python3-langdetect` (taal automatisch herkennen), `python3-onnxruntime`
+(Piper-stemmen met veel minder CPU) en audiobibliotheken.
 
 Per gebruiker bij het eerste gebruik gedownload: de Piper-engine en -stemmen, en
 `faster-whisper` voor lokaal dicteren.

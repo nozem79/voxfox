@@ -261,7 +261,7 @@ Installed automatically:
   `python3-pip`, `xdotool`, `wmctrl`, `maim`, `xclip`, `tesseract-ocr`,
   `poppler-utils`, `pulseaudio-utils`, `ffmpeg`, `libportaudio2`, `libsndfile1`
 - **Recommended (pulled by default):** `python3-pyatspi`, `python3-xlib`,
-  `python3-langdetect`, `tesseract-ocr-eng`, `tesseract-ocr-nld`,
+  `python3-langdetect`, `python3-onnxruntime`, `tesseract-ocr-eng`, `tesseract-ocr-nld`,
   `python3-numpy`, `wl-clipboard`, `wtype`, `gnome-screenshot`, `spectacle`,
   `gir1.2-gtk-3.0`, `gir1.2-gdkpixbuf-2.0`, `python3-gi-cairo`, `grim`, `curl`,
   `zstd`, `pkexec`, `python3-speechd`
@@ -303,7 +303,7 @@ be present). **Test** with `make check` (ruff, compile, pytest).
 
 ```bash
 bash packaging/build-deb.sh                 # makes src/voxfox_<version>_all.deb
-VERSION=6.3.2 bash packaging/build-deb.sh   # build a specific version
+VERSION=6.3.3 bash packaging/build-deb.sh   # build a specific version
 ```
 
 Building needs `dpkg-deb` and `fakeroot`; `make deb` does the same.

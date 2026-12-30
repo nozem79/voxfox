@@ -248,7 +248,195 @@ class _PiperServer:
             self._stop()
 
 
-piper_server = _PiperServer()
+# ── Piper in-process: onnxruntime with few threads ───────────────────────────
+#
+# The Piper 1.2.0 engine runs the voice with onnxruntime 1.14, pinned to every
+# core of the machine, with threads that wait actively. On processors with
+# fast and slow cores mixed (most laptops since 2022) that means 500 to
+# 1000% CPU while speaking, and slower speech than one core would give.
+# Measured on a 14-core laptop, the same voice in a current onnxruntime:
+# all cores 1.1 s at 1200% CPU, 2 threads 1.45 s at 180% CPU, for 53 s of
+# speech. So when the Python onnxruntime is installed, VoxFox runs the voice
+# itself with a few threads that rest while they wait. The words are still
+# turned into sounds (phonemes) by Piper's own espeak-ng, through the
+# piper_phonemize tool that comes with the Piper engine. Without onnxruntime,
+# or when anything here fails, the Piper engine is used as before.
+
+PHONEMIZE_BIN = os.path.join(PIPER_DIR, "piper_phonemize")
+_MAX_WAV = 32767.0
+
+
+def piper_threads():
+    """How many threads the voice may use: VOXFOX_PIPER_THREADS, else 2
+    (1 on machines with fewer than 4 cores)."""
+    try:
+        n = int(os.environ.get("VOXFOX_PIPER_THREADS", "0"))
+        if n > 0:
+            return n
+    except ValueError:
+        pass
+    return 2 if (os.cpu_count() or 1) >= 4 else 1
+
+
+class _OrtPiper:
+    """Synthesise Piper voices with onnxruntime inside VoxFox."""
+
+    def __init__(self):
+        self._lock = threading.Lock()
+        self._model = None
+        self._session = None
+        self._cfg = None
+        self._outdir = None
+        self.ok = None              # None: not tried yet; False: unusable
+
+    def available(self):
+        if self.ok is False:
+            return False
+        if not os.path.isfile(PHONEMIZE_BIN):
+            return False
+        try:
+            import onnxruntime  # noqa: F401
+            import numpy  # noqa: F401
+        except Exception:
+            self.ok = False
+            return False
+        return True
+
+    def _load(self, model):
+        if self._model == model and self._session is not None:
+            return
+        import onnxruntime as ort
+        with open(model + ".json", encoding="utf-8") as f:
+            cfg = json.load(f)
+        if cfg.get("phoneme_type", "espeak") != "espeak":
+            raise RuntimeError("voice does not use espeak phonemes")
+        o = ort.SessionOptions()
+        o.intra_op_num_threads = piper_threads()
+        o.inter_op_num_threads = 1
+        o.add_session_config_entry("session.intra_op.allow_spinning", "0")
+        o.add_session_config_entry("session.inter_op.allow_spinning", "0")
+        self._session = ort.InferenceSession(
+            model, o, providers=["CPUExecutionProvider"])
+        self._cfg = cfg
+        self._model = model
+        log.debug(f"Piper (onnxruntime {ort.__version__}, "
+                  f"{o.intra_op_num_threads} threads): {os.path.basename(model)}")
+
+    def _sentences(self, text):
+        """Phoneme id lists, one per sentence, from piper_phonemize."""
+        voice = (self._cfg.get("espeak") or {}).get("voice") or "en-us"
+        env = os.environ.copy()
+        env["LD_LIBRARY_PATH"] = PIPER_DIR + ":" + env.get("LD_LIBRARY_PATH", "")
+        r = subprocess.run(
+            [PHONEMIZE_BIN, "-l", voice,
+             "--espeak_data", os.path.join(PIPER_DIR, "espeak-ng-data"),
+             "--allow_missing_phonemes"],
+            input=" ".join(text.split()).encode("utf-8"),
+            capture_output=True, env=env, timeout=60)
+        if r.returncode != 0:
+            raise RuntimeError("piper_phonemize: "
+                               + r.stderr.decode("utf-8", "replace")[-300:])
+        ids = []
+        for line in r.stdout.decode("utf-8", "replace").splitlines():
+            line = line.strip()
+            if line:
+                ids += json.loads(line).get("phoneme_ids", [])
+        # One list per sentence: each runs from BOS (1) to EOS (2).
+        out, cur = [], []
+        for i in ids:
+            cur.append(i)
+            if i == 2:
+                if len(cur) > 3:
+                    out.append(cur)
+                cur = []
+        if len(cur) > 3:
+            out.append(cur + [2])
+        n = self._cfg.get("num_symbols")
+        if n and any(i >= n for s in out for i in s):
+            raise RuntimeError("phoneme ids do not fit this voice")
+        return out
+
+    def synth(self, text, model, length_scale, sentence_silence, stop_evt=None):
+        import numpy as np
+        import wave
+        with self._lock:
+            self._load(model)
+            sentences = self._sentences(text)
+            if not sentences:
+                return None
+            inf = self._cfg.get("inference") or {}
+            rate = int((self._cfg.get("audio") or {}).get("sample_rate", 22050))
+            scales = np.array([float(inf.get("noise_scale", 0.667)),
+                               float(length_scale),
+                               float(inf.get("noise_w", 0.8))], dtype=np.float32)
+            names = {i.name for i in self._session.get_inputs()}
+            silence = np.zeros(int(rate * sentence_silence), dtype=np.int16)
+            parts = []
+            for ids in sentences:
+                if stop_evt and stop_evt.is_set():
+                    return None
+                feed = {"input": np.array([ids], dtype=np.int64),
+                        "input_lengths": np.array([len(ids)], dtype=np.int64),
+                        "scales": scales}
+                if "sid" in names:
+                    feed["sid"] = np.array([0], dtype=np.int64)
+                audio = self._session.run(None, feed)[0].squeeze().astype(np.float32)
+                # Like Piper: scale each sentence to fill the range.
+                peak = max(0.01, float(np.max(np.abs(audio))) if audio.size else 0.0)
+                pcm = np.clip(audio * (_MAX_WAV / peak), -_MAX_WAV, _MAX_WAV).astype(np.int16)
+                parts += [pcm, silence]
+            if self._outdir is None or not os.path.isdir(self._outdir):
+                self._outdir = tempfile.mkdtemp(prefix="voxfox_piper_", dir=ram_tmpdir())
+            fd, path = tempfile.mkstemp(suffix=".wav", dir=self._outdir)
+            os.close(fd)
+            with wave.open(path, "wb") as w:
+                w.setnchannels(1)
+                w.setsampwidth(2)
+                w.setframerate(rate)
+                w.writeframes(np.concatenate(parts).tobytes())
+            return path
+
+    def shutdown(self):
+        with self._lock:
+            self._session = None
+            self._model = None
+            if self._outdir:
+                import shutil
+                shutil.rmtree(self._outdir, ignore_errors=True)
+                self._outdir = None
+
+
+class _PiperChooser:
+    """Uses onnxruntime when it can, and the Piper engine otherwise."""
+
+    def __init__(self):
+        self.ort = _OrtPiper()
+        self.engine = _PiperServer()
+
+    def synth(self, text, model, length_scale, sentence_silence, stop_evt=None):
+        if stop_evt and stop_evt.is_set():
+            return None
+        if self.ort.available():
+            make_voice_config_compatible(model + ".json")
+            try:
+                path = self.ort.synth(text, model, length_scale,
+                                      sentence_silence, stop_evt)
+                self.ort.ok = True
+                return path
+            except Exception as e:
+                log.warning(f"Piper via onnxruntime failed, using the Piper "
+                            f"engine: {e}")
+                if self.ort.ok is None:
+                    self.ort.ok = False     # never worked here: stop trying
+        return self.engine.synth(text, model, length_scale, sentence_silence,
+                                 stop_evt)
+
+    def shutdown(self):
+        self.ort.shutdown()
+        self.engine.shutdown()
+
+
+piper_server = _PiperChooser()
 
 
 def shutdown_piper():
@@ -258,6 +446,7 @@ def shutdown_piper():
 
 __all__ = [
     "make_voice_config_compatible",
+    "piper_threads",
     "piper_server",
     "shutdown_piper",
 ]

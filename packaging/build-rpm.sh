@@ -178,6 +178,7 @@ Requires:       libsndfile
 Recommends:     python3-pyatspi
 Recommends:     python3-xlib
 Recommends:     python3-langdetect
+Recommends:     python3-onnxruntime
 Recommends:     tesseract-langpack-nld
 Recommends:     python3-numpy
 Recommends:     gnome-screenshot

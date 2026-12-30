@@ -1,3 +1,21 @@
+## 6.3.3
+
+Piper uses far less CPU.
+
+- **Piper no longer takes every core.** The Piper engine (1.2.0) runs a voice
+  on all cores at once, with threads that wait actively. On processors that
+  mix fast and slow cores, as most laptops since 2022 do, that meant 500 to
+  1000% CPU while speaking, and slower speech too. When the Python package
+  `onnxruntime` is installed, VoxFox now runs the voice itself, with 2 threads
+  that rest while they wait. On a 14-core laptop that is about 180% CPU
+  instead of 1000%, and speech is ready faster. The words are still turned
+  into sounds by Piper's own espeak-ng, so voices sound the same. Without
+  `onnxruntime`, or if it fails, the Piper engine is used as before. The
+  number of threads can be set with `VOXFOX_PIPER_THREADS`. The deb and rpm
+  recommend `python3-onnxruntime`.
+- **Ctrl+C in the terminal stops VoxFox quietly.** No more Python error
+  message, and Piper stops along with it.
+
 ## 6.3.2
 
 Piper speaks again with newly downloaded voices, and a new uninstall script.

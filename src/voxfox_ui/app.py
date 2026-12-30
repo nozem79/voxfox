@@ -504,7 +504,15 @@ def main():
     if os.environ.get("VOXFOX_BACKEND_SWITCHED"):
         log.info("Stay-on-top: running through XWayland (X11 backend)")
 
-    VoxFoxApplication().run(None)
+    try:
+        VoxFoxApplication().run(None)
+    except KeyboardInterrupt:
+        # Ctrl+C in the terminal: stop quietly, and take Piper along.
+        try:
+            vf.shutdown_piper()
+        except Exception:
+            pass
+        return 130
     return 0
 
 

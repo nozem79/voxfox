@@ -713,7 +713,8 @@ Recommended (enable specific features): `tesseract-ocr` + language packs and
 (always-on-top), `gnome-screenshot`/`spectacle` (region select),
 `wl-clipboard`/`wtype` (clipboard and typing on Wayland), `python3-pip`
 (installing faster-whisper), `python3-xlib` (hover reads the right window),
-`python3-langdetect` (detect language automatically), and audio libraries.
+`python3-langdetect` (detect language automatically), `python3-onnxruntime`
+(Piper voices with far less CPU), and audio libraries.
 
 Downloaded per user on first use: the Piper engine and voices, and
 `faster-whisper` for local dictation.
